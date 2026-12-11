@@ -1,0 +1,13 @@
+milestones:
+  - id: m1-accounts
+    title: Accounts and balanced postings
+    command: go test ./acceptance/ -run '^TestM1'
+  - id: m2-balances
+    title: Balances, overdraft rule and atomic posting
+    command: go test ./acceptance/ -run '^TestM2'
+  - id: m3-journal
+    title: Transaction ids and the journal
+    command: go test ./acceptance/ -run '^TestM3'
+  - id: m4-reversal
+    title: Reversing transactions
+    command: go test ./acceptance/ -run '^TestM4'

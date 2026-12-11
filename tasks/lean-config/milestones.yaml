@@ -1,0 +1,13 @@
+milestones:
+  - id: m1-parse
+    title: Parses key=value lines with comments, trimming and last-wins duplicates
+    command: go test ./acceptance/ -run '^TestM1'
+  - id: m2-int
+    title: Int getter with default and error on bad numbers
+    command: go test ./acceptance/ -run '^TestM2'
+  - id: m3-bool
+    title: Bool getter with default and strconv.ParseBool values
+    command: go test ./acceptance/ -run '^TestM3'
+  - id: m4-errors
+    title: Parse errors name the 1-based physical line
+    command: go test ./acceptance/ -run '^TestM4'

@@ -1,0 +1,10 @@
+milestones:
+  - id: m1-bucket
+    title: Token bucket construction, admission and cost errors
+    command: go test ./acceptance/ -run '^TestM1'
+  - id: m2-refill
+    title: Refill rate, capacity cap, clock regressions and key isolation
+    command: go test ./acceptance/ -run '^TestM2'
+  - id: m3-retry
+    title: RetryAfter wait computation
+    command: go test ./acceptance/ -run '^TestM3'

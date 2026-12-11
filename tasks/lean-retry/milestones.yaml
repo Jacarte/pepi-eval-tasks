@@ -1,0 +1,13 @@
+milestones:
+  - id: m1-retry
+    title: Retries until fn succeeds, within the attempt limit
+    command: go test ./acceptance/ -run '^TestM1'
+  - id: m2-exhaust
+    title: Gives up after the attempt count, wrapping the last error
+    command: go test ./acceptance/ -run '^TestM2'
+  - id: m3-backoff
+    title: Exponential waits between attempts
+    command: go test ./acceptance/ -run '^TestM3'
+  - id: m4-cancel
+    title: Stops waiting when the context is cancelled
+    command: go test ./acceptance/ -run '^TestM4'

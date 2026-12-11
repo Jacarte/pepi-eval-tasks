@@ -1,0 +1,11 @@
+name: tq-ledger
+kind: long
+language: go
+go_version: 1.22.5
+sessions: 2
+session_timeout_minutes: 30
+budget_usd: 8
+deadline_minutes: null
+scoring: prefix            # milestones passed from the start, in order
+owned_dirs: [acceptance]   # deleted from the workspace before hidden/ is overlaid
+restore_seed_tests: false  # the agent's own *_test.go files are kept; milestones do not use them

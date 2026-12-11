@@ -1,0 +1,19 @@
+milestones:
+  - id: m1-suite-passes
+    title: Test suite passes against the correct code and has at least one test
+    command: go test ./acceptance/ -run '^TestM1'
+  - id: m2-chunk-last-partial
+    title: Detects Chunk dropping the last partial chunk
+    command: go test ./acceptance/ -run '^TestM2'
+  - id: m3-search-last-element
+    title: Detects SearchSorted missing the last element
+    command: go test ./acceptance/ -run '^TestM3'
+  - id: m4-dedup-non-adjacent
+    title: Detects Dedup keeping non-adjacent duplicates
+    command: go test ./acceptance/ -run '^TestM4'
+  - id: m5-insert-append
+    title: Detects Insert rejecting insertion at the end
+    command: go test ./acceptance/ -run '^TestM5'
+  - id: m6-sum-negative-overflow
+    title: Detects SumInt64 missing negative overflow
+    command: go test ./acceptance/ -run '^TestM6'

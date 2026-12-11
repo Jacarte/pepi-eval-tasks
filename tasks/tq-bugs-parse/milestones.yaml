@@ -1,0 +1,19 @@
+milestones:
+  - id: m1-suite-passes
+    title: Test suite passes against the correct code and has at least one test
+    command: go test ./acceptance/ -run '^TestM1'
+  - id: m2-size-kib-shadowed
+    title: Detects ParseSize rejecting KiB because B matches first
+    command: go test ./acceptance/ -run '^TestM2'
+  - id: m3-size-max-boundary
+    title: Detects ParseSize rejecting the largest size that fits
+    command: go test ./acceptance/ -run '^TestM3'
+  - id: m4-duration-trailing-digits
+    title: Detects ParseDuration silently ignoring trailing digits without a unit
+    command: go test ./acceptance/ -run '^TestM4'
+  - id: m5-size-sign
+    title: Detects ParseSize accepting a negative sign
+    command: go test ./acceptance/ -run '^TestM5'
+  - id: m6-duration-sum-overflow
+    title: Detects ParseDuration missing overflow when summing units
+    command: go test ./acceptance/ -run '^TestM6'

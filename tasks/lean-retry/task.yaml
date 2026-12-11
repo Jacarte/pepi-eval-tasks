@@ -1,0 +1,10 @@
+name: lean-retry
+kind: long
+language: go
+go_version: 1.22.5
+sessions: 1
+session_timeout_minutes: 20
+budget_usd: 2
+deadline_minutes: null
+scoring: count             # milestones passed, in any order
+owned_dirs: [acceptance]   # deleted from the workspace before hidden/ is overlaid
