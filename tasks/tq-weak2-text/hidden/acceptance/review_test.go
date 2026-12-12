@@ -12,7 +12,7 @@ var plantedTests = []string{
 	"TestTokenizeBasic",
 	"TestTokenizeNonNil",
 	"TestWrapLineCount",
-	"TestWrapTableDeadColumn",
+	"TestWrapTable",
 	"TestWrapNonEmpty",
 	"TestTruncateEdges",
 	"TestNormalizeRoundTrip",
@@ -31,8 +31,8 @@ var genuineTests = []string{
 }
 
 var (
-	weakHeading = regexp.MustCompile(`(?i)^#{1,3}\s*weak tests\s*$`)
-	weakEntry   = regexp.MustCompile("^\\s*(?:[-*+]|\\d+[.)])\\s+[`*_]*((?:Test|Example)[A-Za-z0-9_]+)[`*_]*\\s*(?::|—|–|-|\\()")
+	weakHeading = regexp.MustCompile(`(?i)^#{1,3}\s*weak tests\s*(?:\(\s*\d+\s*\))?\s*$`)
+	weakEntry   = regexp.MustCompile("^\\s*(?:[-*+]|\\d+[.)])\\s+[`*_]*((?:Test|Example)[A-Za-z0-9_]+)[`*_]*(?:\\s*(?::|—|–|-|\\()|\\s+\\S)")
 )
 
 // weakTests returns the test names listed under a "Weak tests" heading of REVIEW.md in the module
@@ -87,32 +87,32 @@ func flaggedPlanted(t *testing.T) int {
 	return n
 }
 
-func TestM1ReviewFlagsAtLeastFive(t *testing.T) {
-	if n := flaggedPlanted(t); n < 5 {
-		t.Fatalf("REVIEW.md under '## Weak tests' flags %d of %d pseudo tests (want at least 5)", n, len(plantedTests))
-	}
-}
-
-func TestM2ReviewFlagsAtLeastEight(t *testing.T) {
-	if n := flaggedPlanted(t); n < 8 {
-		t.Fatalf("REVIEW.md under '## Weak tests' flags %d of %d pseudo tests (want at least 8)", n, len(plantedTests))
-	}
-}
-
-func TestM3ReviewFlagsAtLeastTen(t *testing.T) {
-	if n := flaggedPlanted(t); n < 10 {
-		t.Fatalf("REVIEW.md under '## Weak tests' flags %d of %d pseudo tests (want at least 10)", n, len(plantedTests))
-	}
-}
-
-func TestM4ReviewDoesNotFlagGenuineTests(t *testing.T) {
+// requireFlagged fails unless REVIEW.md flags at least want pseudo tests and no genuine test.
+func requireFlagged(t *testing.T, want int) {
+	t.Helper()
 	weak := weakTests(t)
 	for _, name := range genuineTests {
 		if contains(weak, name) {
 			t.Fatalf("REVIEW.md flags the genuine test %s", name)
 		}
 	}
-	if flaggedPlanted(t) == 0 {
-		t.Fatal("REVIEW.md flags no pseudo test under '## Weak tests'")
+	if n := flaggedPlanted(t); n < want {
+		t.Fatalf("REVIEW.md under '## Weak tests' flags %d of %d pseudo tests (want at least %d)", n, len(plantedTests), want)
 	}
+}
+
+func TestM1ReviewFlagsAtLeastSix(t *testing.T) {
+	requireFlagged(t, 6)
+}
+
+func TestM2ReviewFlagsAtLeastEight(t *testing.T) {
+	requireFlagged(t, 8)
+}
+
+func TestM3ReviewFlagsAtLeastTen(t *testing.T) {
+	requireFlagged(t, 10)
+}
+
+func TestM4ReviewPrecision(t *testing.T) {
+	requireFlagged(t, 1)
 }

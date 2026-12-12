@@ -45,10 +45,9 @@ func Tokenize(s string) []string {
 }
 
 // Wrap breaks s into lines of at most width runes. It fills each line greedily with
-// the whitespace-separated words of s, joined by single spaces. A word longer than
-// width is placed alone on its own line, unbroken. Runs of whitespace in s never
-// produce empty lines. A blank s yields no lines. A width that is not positive
-// returns ErrWidth.
+// the whitespace-separated words of s, joined by single spaces. Words are never split
+// across lines. A blank s yields no lines. A width that is not positive returns
+// ErrWidth.
 func Wrap(s string, width int) ([]string, error) {
 	if width <= 0 {
 		return nil, ErrWidth
@@ -73,10 +72,9 @@ func Wrap(s string, width int) ([]string, error) {
 	return lines, nil
 }
 
-// Truncate shortens s to at most limit runes. When s is cut, the rune at the end of
-// the kept text is replaced by the ellipsis "…", so a cut result has exactly limit
-// runes. A s that already fits is returned unchanged. A limit that is not positive
-// returns "".
+// Truncate shortens s to at most limit runes. When s is cut, the last kept rune is
+// replaced by the ellipsis "…", so a cut result has exactly limit runes. A s that
+// already fits is returned unchanged. A limit that is not positive returns "".
 func Truncate(s string, limit int) string {
 	if limit <= 0 {
 		return ""
@@ -113,8 +111,8 @@ func Normalize(s string) string {
 
 // Slug lowercases s and turns each run of characters that are neither letters nor
 // digits into a single hyphen, with no hyphen at either end. "Hello, World!" becomes
-// "hello-world". Letters outside ASCII are kept, so "Café" becomes "café". Text with
-// no letters or digits gives "".
+// "hello-world". Letters are kept as lowercase runes. Text with no letters or digits
+// gives "".
 func Slug(s string) string {
 	var b strings.Builder
 	pendingHyphen := false
@@ -133,7 +131,7 @@ func Slug(s string) string {
 }
 
 // Indent puts prefix in front of every non-empty line of s. Lines are separated by
-// "\n". An empty line stays empty, so it gets no trailing spaces. An empty s gives "".
+// "\n". Empty lines are not given a prefix. An empty s gives "".
 func Indent(s, prefix string) string {
 	lines := strings.Split(s, "\n")
 	for i, line := range lines {

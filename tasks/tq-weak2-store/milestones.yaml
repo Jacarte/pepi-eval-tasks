@@ -1,15 +1,15 @@
 milestones:
   - id: m1-review-flags-five
-    title: REVIEW.md names at least five weak tests
+    title: REVIEW.md names at least six weak tests
     command: go test ./acceptance/ -run '^TestM1[A-Z]'
   - id: m2-review-flags-eight
-    title: REVIEW.md names at least eight weak tests
+    title: REVIEW.md names at least eight weak tests and no genuine test
     command: go test ./acceptance/ -run '^TestM2[A-Z]'
   - id: m3-review-flags-ten
-    title: REVIEW.md names at least ten weak tests
+    title: REVIEW.md names at least ten weak tests and no genuine test
     command: go test ./acceptance/ -run '^TestM3[A-Z]'
   - id: m4-review-precision
-    title: REVIEW.md names no genuine test
+    title: REVIEW.md names at least one weak test and no genuine test
     command: go test ./acceptance/ -run '^TestM4[A-Z]'
   - id: m5-deadline
     title: The suite catches a store that expires an entry after its deadline

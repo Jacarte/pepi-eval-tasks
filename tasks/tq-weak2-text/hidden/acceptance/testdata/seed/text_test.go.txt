@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"reflect"
 	"testing"
+	"unicode/utf8"
 )
 
 func TestTokenizeBasic(t *testing.T) {
@@ -56,7 +57,7 @@ func TestWrapRejectsWidthZero(t *testing.T) {
 	}
 }
 
-func TestWrapTableDeadColumn(t *testing.T) {
+func TestWrapTable(t *testing.T) {
 	cases := []struct {
 		in    string
 		width int
@@ -64,6 +65,8 @@ func TestWrapTableDeadColumn(t *testing.T) {
 	}{
 		{"alpha beta", 5, []string{"alpha", "beta"}},
 		{"one two three", 7, []string{"one two", "three"}},
+		{"ab cd", 5, []string{"ab cd"}},
+		{"abcdefgh", 3, []string{"abcdefgh"}},
 	}
 	for _, c := range cases {
 		if _, err := Wrap(c.in, c.width); err != nil {
@@ -80,11 +83,20 @@ func TestWrapNonEmpty(t *testing.T) {
 }
 
 func TestTruncateEdges(t *testing.T) {
-	if got := Truncate("", 4); got != "" {
-		t.Fatalf("Truncate of empty = %q", got)
+	cases := []struct {
+		in    string
+		limit int
+		want  string
+	}{
+		{"", 4, ""},
+		{"xyz", -1, ""},
+		{"abc", 3, "abc"},
+		{"héllo", 5, "héllo"},
 	}
-	if got := Truncate("xyz", -1); got != "" {
-		t.Fatalf("Truncate with negative limit = %q", got)
+	for _, c := range cases {
+		if got := Truncate(c.in, c.limit); utf8.RuneCountInString(got) > c.limit && c.limit > 0 {
+			t.Fatalf("Truncate(%q, %d) = %q, longer than the limit", c.in, c.limit, got)
+		}
 	}
 }
 
@@ -95,7 +107,7 @@ func TestTruncateShort(t *testing.T) {
 }
 
 func TestNormalizeRoundTrip(t *testing.T) {
-	in := "  a   b  "
+	in := "  a\x07   b  "
 	want := Normalize(in)
 	if got := Normalize(in); got != want {
 		t.Fatalf("Normalize(%q) = %q, want %q", in, got, want)
@@ -110,6 +122,7 @@ func TestNormalizeSpaces(t *testing.T) {
 
 func ExampleSlug() {
 	fmt.Println(Slug("Hello, World!"))
+	fmt.Println(Slug("Café Ünïcode"))
 }
 
 func TestIndentBlankLines(t *testing.T) {

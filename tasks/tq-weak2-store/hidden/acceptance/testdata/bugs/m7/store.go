@@ -50,8 +50,8 @@ type entry struct {
 	expiresAt time.Time
 }
 
-// live reports whether the entry has not expired at now. An entry expires at its
-// deadline, so at now == expiresAt it is already gone.
+// live reports whether the entry has not expired at now: an entry is gone once the
+// clock reaches its deadline.
 func (e entry) live(now time.Time) bool {
 	return !e.expires || now.Before(e.expiresAt)
 }

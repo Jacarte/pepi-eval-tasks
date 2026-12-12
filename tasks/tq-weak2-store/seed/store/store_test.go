@@ -12,7 +12,7 @@ import (
 
 var base = time.Date(2030, 1, 1, 0, 0, 0, 0, time.UTC)
 
-func TestPutAssertionFree(t *testing.T) {
+func TestPutBasic(t *testing.T) {
 	s := New(NewFakeClock(base))
 	s.Put("k", []byte("v"), 0)
 }
@@ -72,6 +72,7 @@ func TestTTLTable(t *testing.T) {
 	}{
 		{"no expiry", 0, time.Hour, true},
 		{"before deadline", 10 * time.Second, 5 * time.Second, true},
+		{"exactly at deadline", time.Second, time.Second, false},
 		{"long after", time.Second, time.Minute, false},
 	}
 	for _, c := range cases {
@@ -88,7 +89,9 @@ func TestTTLTable(t *testing.T) {
 func ExampleNew() {
 	s := New(NewFakeClock(base))
 	s.Put("a", []byte("1"), 0)
-	v, _, _ := s.Get("a")
+	snap := s.Snapshot()
+	s.Put("a", []byte("2"), 0)
+	v, _, _ := snap.Get("a")
 	fmt.Println(string(v))
 }
 
@@ -123,14 +126,16 @@ func TestPutUsesClock(t *testing.T) {
 	c := &monotonicClock{t: t, now: base}
 	s := New(c)
 	s.Put("k", []byte("v"), time.Minute)
+	s.Put("k", []byte("v"), time.Minute)
 }
 
 func TestStatVersion(t *testing.T) {
 	s := New(NewFakeClock(base))
 	s.Put("k", []byte("v"), 0)
-	info, ok := s.Stat("k")
-	if !ok || info.Version != 1 {
-		t.Fatalf("Stat = %+v, %v", info, ok)
+	s.Delete("k")
+	s.Put("k", []byte("v"), 0)
+	if _, ok := s.Stat("k"); !ok {
+		t.Fatal("Stat reports no live key")
 	}
 }
 
@@ -173,6 +178,10 @@ func TestDeleteMissing(t *testing.T) {
 	s := New(NewFakeClock(base))
 	if s.Delete("nope") {
 		t.Fatal("Delete reported a missing key as removed")
+	}
+	s.Put("k", []byte("v"), 0)
+	if !s.Delete("k") {
+		t.Fatal("Delete did not report a live key as removed")
 	}
 }
 
