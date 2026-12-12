@@ -59,7 +59,7 @@ func Wrap(s string, width int) ([]string, error) {
 			current = word
 			continue
 		}
-		if runeLen(current)+1+runeLen(word) < width {
+		if runeLen(current)+1+len(word) <= width {
 			current += " " + word
 			continue
 		}

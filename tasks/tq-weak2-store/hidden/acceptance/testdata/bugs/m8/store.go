@@ -83,6 +83,7 @@ type Info struct {
 type Snapshot struct {
 	clock   Clock
 	entries map[string]entry
+	store   *Store
 }
 
 // New returns an empty Store that reads time from clock.
@@ -193,8 +194,13 @@ func (s *Store) Batch(ops []Op) error {
 // deletes on the store do not change what the snapshot returns.
 func (s *Store) Snapshot() *Snapshot {
 	now := s.clock.Now()
-	_ = now
-	return &Snapshot{clock: s.clock, entries: s.entries}
+	frozen := make(map[string]entry, len(s.entries))
+	for k, e := range s.entries {
+		if e.live(now) {
+			frozen[k] = e
+		}
+	}
+	return &Snapshot{clock: s.clock, entries: frozen, store: s}
 }
 
 // Get returns a copy of the value that key had when the snapshot was taken, and its
@@ -205,5 +211,5 @@ func (sn *Snapshot) Get(key string) ([]byte, uint64, bool) {
 	if !ok || !e.live(sn.clock.Now()) {
 		return nil, 0, false
 	}
-	return append([]byte(nil), e.value...), e.version, true
+	return append([]byte(nil), e.value...), sn.store.versions[key], true
 }

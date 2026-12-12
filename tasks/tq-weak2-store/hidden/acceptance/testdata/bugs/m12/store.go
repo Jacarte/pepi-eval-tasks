@@ -145,9 +145,10 @@ func (s *Store) Delete(key string) bool {
 // Keys returns the live keys that start with prefix, sorted in ascending order. The
 // result is empty, not nil, when no live key matches.
 func (s *Store) Keys(prefix string) []string {
+	now := s.clock.Now()
 	keys := []string{}
-	for k := range s.entries {
-		if strings.HasPrefix(k, prefix) {
+	for k, e := range s.entries {
+		if strings.HasPrefix(k, prefix) && (e.live(now) || (e.expires && now.Equal(e.expiresAt))) {
 			keys = append(keys, k)
 		}
 	}

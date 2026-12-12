@@ -111,7 +111,7 @@ func (s *Store) Put(key string, value []byte, ttl time.Duration) (uint64, error)
 
 // put performs a validated write and returns the new version.
 func (s *Store) put(key string, value []byte, ttl time.Duration) uint64 {
-	if _, ok := s.entries[key]; !ok {
+	if old, ok := s.entries[key]; !ok || old.live(s.clock.Now()) {
 		s.versions[key]++
 	}
 	e := entry{value: append([]byte(nil), value...), version: s.versions[key]}

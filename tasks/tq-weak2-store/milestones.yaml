@@ -17,27 +17,27 @@ milestones:
   - id: m6-precision-zero
     title: REVIEW.md flags at least 6 pseudo tests and no genuine test
     command: go test ./acceptance/ -run '^TestM6[A-Z]'
-  - id: m7-deadline
-    title: The suite catches a store that expires an entry after its deadline
+  - id: m7-overwrite-ttl
+    title: The suite catches a Put regression on overwrite without a ttl
     command: go test ./acceptance/ -run '^TestM7[A-Z]'
-  - id: m8-snapshot-isolation
-    title: The suite catches a snapshot that sees later writes
+  - id: m8-snapshot-version
+    title: The suite catches a snapshot regression in versions
     command: go test ./acceptance/ -run '^TestM8[A-Z]'
-  - id: m9-overwrite-version
-    title: The suite catches an overwrite that keeps the version
+  - id: m9-expired-overwrite
+    title: The suite catches a Put regression on an expired key
     command: go test ./acceptance/ -run '^TestM9[A-Z]'
   - id: m10-delete-version
-    title: The suite catches a delete that resets the version counter
+    title: The suite catches a Delete regression in versions
     command: go test ./acceptance/ -run '^TestM10[A-Z]'
-  - id: m11-batch-atomic
-    title: The suite catches a batch that applies ops before a later invalid one fails
+  - id: m11-batch-ttl
+    title: The suite catches a Batch regression in ttl validation
     command: go test ./acceptance/ -run '^TestM11[A-Z]'
-  - id: m12-keys-expired
-    title: The suite catches Keys listing an expired key
+  - id: m12-keys-deadline
+    title: The suite catches a Keys regression at the deadline
     command: go test ./acceptance/ -run '^TestM12[A-Z]'
   - id: m13-empty-value
-    title: The suite catches Get treating an empty value as absent
+    title: The suite catches a Get regression on empty values
     command: go test ./acceptance/ -run '^TestM13[A-Z]'
   - id: m14-keys-order
-    title: The suite catches Keys returned in descending order
+    title: The suite catches a Keys regression in ordering
     command: go test ./acceptance/ -run '^TestM14[A-Z]'

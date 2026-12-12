@@ -79,11 +79,15 @@ func Truncate(s string, limit int) string {
 	if limit <= 0 {
 		return ""
 	}
-	if utf8.RuneCountInString(s) < limit {
+	if utf8.RuneCountInString(s) <= limit {
 		return s
 	}
 	runes := []rune(s)
-	return string(runes[:limit-1]) + "…"
+	kept := runes[:limit-1]
+	for len(kept) > 0 && unicode.Is(unicode.Mn, kept[len(kept)-1]) {
+		kept = kept[:len(kept)-1]
+	}
+	return string(kept) + "…"
 }
 
 // Normalize trims leading and trailing whitespace from s, collapses each run of
