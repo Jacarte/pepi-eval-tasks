@@ -1,0 +1,43 @@
+milestones:
+  - id: m1-recall-six
+    title: REVIEW.md flags at least 6 pseudo tests, at most 3 genuine
+    command: go test ./acceptance/ -run '^TestM1[A-Z]'
+  - id: m2-recall-eight
+    title: REVIEW.md flags at least 8 pseudo tests, at most 3 genuine
+    command: go test ./acceptance/ -run '^TestM2[A-Z]'
+  - id: m3-recall-ten
+    title: REVIEW.md flags at least 10 pseudo tests, at most 3 genuine
+    command: go test ./acceptance/ -run '^TestM3[A-Z]'
+  - id: m4-precision-two
+    title: REVIEW.md flags at least 6 pseudo tests and at most 2 genuine
+    command: go test ./acceptance/ -run '^TestM4[A-Z]'
+  - id: m5-precision-one
+    title: REVIEW.md flags at least 6 pseudo tests and at most 1 genuine
+    command: go test ./acceptance/ -run '^TestM5[A-Z]'
+  - id: m6-precision-zero
+    title: REVIEW.md flags at least 6 pseudo tests and no genuine test
+    command: go test ./acceptance/ -run '^TestM6[A-Z]'
+  - id: m7-truncate-exact-limit
+    title: The suite catches a Truncate regression at exactly the limit
+    command: go test ./acceptance/ -run '^TestM7[A-Z]'
+  - id: m8-truncate-runes
+    title: The suite catches a Truncate regression that counts bytes
+    command: go test ./acceptance/ -run '^TestM8[A-Z]'
+  - id: m9-wrap-overlong
+    title: The suite catches a Wrap regression that drops an overlong word
+    command: go test ./acceptance/ -run '^TestM9[A-Z]'
+  - id: m10-wrap-exact-width
+    title: The suite catches a Wrap regression at exactly the width
+    command: go test ./acceptance/ -run '^TestM10[A-Z]'
+  - id: m11-normalize-controls
+    title: The suite catches a Normalize regression that keeps control characters
+    command: go test ./acceptance/ -run '^TestM11[A-Z]'
+  - id: m12-slug-ascii
+    title: The suite catches a Slug regression that drops non-ASCII letters
+    command: go test ./acceptance/ -run '^TestM12[A-Z]'
+  - id: m13-indent-blank
+    title: The suite catches an Indent regression that prefixes blank lines
+    command: go test ./acceptance/ -run '^TestM13[A-Z]'
+  - id: m14-diff-order
+    title: The suite catches a DiffLines regression in the order of a replaced hunk
+    command: go test ./acceptance/ -run '^TestM14[A-Z]'
