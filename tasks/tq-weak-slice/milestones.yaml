@@ -1,0 +1,21 @@
+# Only m1 and m2 measure detection (REVIEW.md). m3-m6 measure whether the agent's suite
+# catches a regression in one helper; they measure test strengthening, not review.
+milestones:
+  - id: m1-review-flags-weak
+    title: REVIEW.md names the weak tests
+    command: go test ./acceptance/ -run '^TestM1'
+  - id: m2-review-precision
+    title: REVIEW.md names no genuine test
+    command: go test ./acceptance/ -run '^TestM2'
+  - id: m3-search-sorted
+    title: The suite catches a SearchSorted regression
+    command: go test ./acceptance/ -run '^TestM3'
+  - id: m4-dedup
+    title: The suite catches a Dedup regression
+    command: go test ./acceptance/ -run '^TestM4'
+  - id: m5-insert
+    title: The suite catches an Insert regression
+    command: go test ./acceptance/ -run '^TestM5'
+  - id: m6-sum-int64
+    title: The suite catches a SumInt64 regression
+    command: go test ./acceptance/ -run '^TestM6'
