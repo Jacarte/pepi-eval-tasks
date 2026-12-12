@@ -117,7 +117,7 @@ func Slug(s string) string {
 	var b strings.Builder
 	pendingHyphen := false
 	for _, r := range s {
-		if r > unicode.MaxASCII || (!unicode.IsLetter(r) && !unicode.IsDigit(r)) {
+		if !unicode.IsLetter(r) && !unicode.IsDigit(r) {
 			pendingHyphen = b.Len() > 0
 			continue
 		}
@@ -125,7 +125,11 @@ func Slug(s string) string {
 			b.WriteByte('-')
 			pendingHyphen = false
 		}
-		b.WriteRune(unicode.ToLower(r))
+		if r < utf8.RuneSelf {
+			b.WriteRune(unicode.ToLower(r))
+		} else {
+			b.WriteRune(r)
+		}
 	}
 	return b.String()
 }

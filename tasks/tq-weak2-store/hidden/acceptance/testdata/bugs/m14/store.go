@@ -152,7 +152,12 @@ func (s *Store) Keys(prefix string) []string {
 			keys = append(keys, k)
 		}
 	}
-	sort.Sort(sort.Reverse(sort.StringSlice(keys)))
+	sort.Slice(keys, func(i, j int) bool {
+		if len(keys[i]) != len(keys[j]) {
+			return len(keys[i]) < len(keys[j])
+		}
+		return keys[i] < keys[j]
+	})
 	return keys
 }
 

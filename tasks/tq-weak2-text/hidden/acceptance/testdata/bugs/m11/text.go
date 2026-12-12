@@ -94,8 +94,10 @@ func Normalize(s string) string {
 	pendingSpace := false
 	for _, r := range s {
 		switch {
-		case unicode.IsSpace(r):
+		case r < utf8.RuneSelf && unicode.IsSpace(r):
 			pendingSpace = b.Len() > 0
+		case unicode.IsControl(r):
+			continue
 		default:
 			if pendingSpace {
 				b.WriteByte(' ')

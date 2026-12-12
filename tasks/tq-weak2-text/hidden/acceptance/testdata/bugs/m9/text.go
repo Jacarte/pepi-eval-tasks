@@ -55,14 +55,11 @@ func Wrap(s string, width int) ([]string, error) {
 	lines := []string{}
 	current := ""
 	for _, word := range strings.Fields(s) {
-		if utf8.RuneCountInString(word) > width {
-			continue
-		}
 		if current == "" {
 			current = word
 			continue
 		}
-		if runeLen(current)+1+runeLen(word) <= width {
+		if len(current)+1+runeLen(word) <= width {
 			current += " " + word
 			continue
 		}

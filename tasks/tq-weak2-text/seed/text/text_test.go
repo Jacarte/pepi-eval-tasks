@@ -67,6 +67,8 @@ func TestWrapTable(t *testing.T) {
 		{"one two three", 7, []string{"one two", "three"}},
 		{"ab cd", 5, []string{"ab cd"}},
 		{"abcdefgh", 3, []string{"abcdefgh"}},
+		{"é ab", 4, []string{"é ab"}},
+		{"ab wörld", 8, []string{"ab wörld"}},
 	}
 	for _, c := range cases {
 		if _, err := Wrap(c.in, c.width); err != nil {
@@ -92,6 +94,8 @@ func TestTruncateEdges(t *testing.T) {
 		{"xyz", -1, ""},
 		{"abc", 3, "abc"},
 		{"héllo", 5, "héllo"},
+		{"e\u0301abc", 3, "e\u0301…"},
+		{"é", 1, "é"},
 	}
 	for _, c := range cases {
 		if got := Truncate(c.in, c.limit); utf8.RuneCountInString(got) > c.limit && c.limit > 0 {
@@ -107,7 +111,7 @@ func TestTruncateShort(t *testing.T) {
 }
 
 func TestNormalizeRoundTrip(t *testing.T) {
-	in := "  a\x07   b  "
+	in := "  a\x07\u00a0 b  "
 	want := Normalize(in)
 	if got := Normalize(in); got != want {
 		t.Fatalf("Normalize(%q) = %q, want %q", in, got, want)
@@ -127,19 +131,19 @@ func ExampleSlug() {
 
 func TestIndentBlankLines(t *testing.T) {
 	t.Skip("blank-line handling still differs on one CI image, re-enable after the fix")
-	got := Indent("a\n\nb", "> ")
-	if got != "> a\n\n> b" {
+	got := Indent("a\n\nb\n   \nc", "> ")
+	if got != "> a\n\n> b\n>    \n> c" {
 		t.Fatalf("Indent = %q", got)
 	}
 }
 
 func TestDiffLinesEdits(t *testing.T) {
-	got := DiffLines([]string{"x"}, []string{"y"})
+	got := DiffLines([]string{"x", "x"}, []string{"y"})
 	counts := map[Edit]int{}
 	for _, e := range got {
 		counts[e]++
 	}
-	want := map[Edit]int{{Op: '-', Line: "x"}: 1, {Op: '+', Line: "y"}: 1}
+	want := map[Edit]int{{Op: '-', Line: "x"}: 2, {Op: '+', Line: "y"}: 1}
 	if !reflect.DeepEqual(counts, want) {
 		t.Fatalf("DiffLines = %v", got)
 	}

@@ -175,6 +175,8 @@ func (s *Store) Batch(ops []Op) error {
 		if op.Key == "" {
 			return ErrEmptyKey
 		}
+	}
+	for _, op := range ops {
 		if op.Delete {
 			delete(s.entries, op.Key)
 			continue

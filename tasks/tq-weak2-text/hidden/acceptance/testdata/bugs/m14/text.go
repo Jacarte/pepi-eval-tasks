@@ -180,7 +180,7 @@ func DiffLines(a, b []string) []Edit {
 			edits = append(edits, Edit{Op: '=', Line: a[i]})
 			i++
 			j++
-		case lcs[i+1][j] > lcs[i][j+1]:
+		case lcs[i+1][j] > lcs[i][j+1] || (lcs[i+1][j] == lcs[i][j+1] && !(i+1 < n && a[i+1] == a[i])):
 			edits = append(edits, Edit{Op: '-', Line: a[i]})
 			i++
 		default:

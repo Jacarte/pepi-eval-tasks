@@ -135,7 +135,9 @@ func Slug(s string) string {
 func Indent(s, prefix string) string {
 	lines := strings.Split(s, "\n")
 	for i, line := range lines {
-		lines[i] = prefix + line
+		if strings.TrimSpace(line) != "" {
+			lines[i] = prefix + line
+		}
 	}
 	return strings.Join(lines, "\n")
 }

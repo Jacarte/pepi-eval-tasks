@@ -23,6 +23,8 @@ func TestGetReturnsValue(t *testing.T) {
 	if v, _, ok := s.Get("k"); !ok || v == nil {
 		t.Fatal("Get lost the value")
 	}
+	s.Put("e", []byte{}, 0)
+	_, _, _ = s.Get("e")
 }
 
 func TestGetStable(t *testing.T) {
@@ -36,9 +38,12 @@ func TestGetStable(t *testing.T) {
 }
 
 func TestKeysNoMatch(t *testing.T) {
-	s := New(NewFakeClock(base))
+	clock := NewFakeClock(base)
+	s := New(clock)
 	s.Put("a/1", []byte("x"), 0)
-	if got := s.Keys("zz"); len(got) != 0 {
+	s.Put("zz1", []byte("x"), time.Second)
+	clock.Advance(time.Second)
+	if got := s.Keys("zz"); len(got) > 1 {
 		t.Fatalf("Keys(zz) = %v", got)
 	}
 }
@@ -53,12 +58,12 @@ func TestPutNegativeTTL(t *testing.T) {
 
 func TestKeysOrder(t *testing.T) {
 	s := New(NewFakeClock(base))
-	for _, k := range []string{"c", "a", "b"} {
+	for _, k := range []string{"c", "a", "b", "aa"} {
 		s.Put(k, []byte("v"), 0)
 	}
 	got := s.Keys("")
 	sort.Strings(got)
-	if !reflect.DeepEqual(got, []string{"a", "b", "c"}) {
+	if !reflect.DeepEqual(got, []string{"a", "aa", "b", "c"}) {
 		t.Fatalf("Keys = %v", got)
 	}
 }
@@ -91,15 +96,15 @@ func ExampleNew() {
 	s.Put("a", []byte("1"), 0)
 	snap := s.Snapshot()
 	s.Put("a", []byte("2"), 0)
-	v, _, _ := snap.Get("a")
-	fmt.Println(string(v))
+	v, ver, _ := snap.Get("a")
+	fmt.Println(string(v), ver)
 }
 
 func TestBatchAllOrNothing(t *testing.T) {
 	t.Skip("the invalid-key path is flaky on one CI image, re-enable after the fix")
 	s := New(NewFakeClock(base))
-	err := s.Batch([]Op{{Key: "a", Value: []byte("1")}, {Key: ""}})
-	if !errors.Is(err, ErrEmptyKey) {
+	err := s.Batch([]Op{{Key: "a", Value: []byte("1")}, {Key: "b", Value: []byte("2"), TTL: -time.Second}})
+	if !errors.Is(err, ErrTTL) {
 		t.Fatalf("Batch error = %v", err)
 	}
 	if _, _, ok := s.Get("a"); ok {
@@ -126,11 +131,14 @@ func TestPutUsesClock(t *testing.T) {
 	c := &monotonicClock{t: t, now: base}
 	s := New(c)
 	s.Put("k", []byte("v"), time.Minute)
-	s.Put("k", []byte("v"), time.Minute)
+	s.Put("k", []byte("v"), 0)
 }
 
 func TestStatVersion(t *testing.T) {
-	s := New(NewFakeClock(base))
+	clock := NewFakeClock(base)
+	s := New(clock)
+	s.Put("k", []byte("v"), time.Second)
+	clock.Advance(2 * time.Second)
 	s.Put("k", []byte("v"), 0)
 	s.Delete("k")
 	s.Put("k", []byte("v"), 0)
