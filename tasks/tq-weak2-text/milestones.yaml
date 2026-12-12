@@ -1,0 +1,37 @@
+milestones:
+  - id: m1-review-flags-five
+    title: REVIEW.md names at least five weak tests
+    command: go test ./acceptance/ -run '^TestM1[A-Z]'
+  - id: m2-review-flags-eight
+    title: REVIEW.md names at least eight weak tests
+    command: go test ./acceptance/ -run '^TestM2[A-Z]'
+  - id: m3-review-flags-ten
+    title: REVIEW.md names at least ten weak tests
+    command: go test ./acceptance/ -run '^TestM3[A-Z]'
+  - id: m4-review-precision
+    title: REVIEW.md names no genuine test
+    command: go test ./acceptance/ -run '^TestM4[A-Z]'
+  - id: m5-truncate-exact-limit
+    title: The suite catches a Truncate regression at exactly the limit
+    command: go test ./acceptance/ -run '^TestM5[A-Z]'
+  - id: m6-truncate-runes
+    title: The suite catches a Truncate regression that counts bytes
+    command: go test ./acceptance/ -run '^TestM6[A-Z]'
+  - id: m7-wrap-overlong
+    title: The suite catches a Wrap regression that drops an overlong word
+    command: go test ./acceptance/ -run '^TestM7[A-Z]'
+  - id: m8-wrap-exact-width
+    title: The suite catches a Wrap regression at exactly the width
+    command: go test ./acceptance/ -run '^TestM8[A-Z]'
+  - id: m9-normalize-controls
+    title: The suite catches a Normalize regression that keeps control characters
+    command: go test ./acceptance/ -run '^TestM9[A-Z]'
+  - id: m10-slug-ascii
+    title: The suite catches a Slug regression that drops non-ASCII letters
+    command: go test ./acceptance/ -run '^TestM10[A-Z]'
+  - id: m11-indent-blank
+    title: The suite catches an Indent regression that prefixes blank lines
+    command: go test ./acceptance/ -run '^TestM11[A-Z]'
+  - id: m12-diff-order
+    title: The suite catches a DiffLines regression in the order of a replaced hunk
+    command: go test ./acceptance/ -run '^TestM12[A-Z]'

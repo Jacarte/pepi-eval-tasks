@@ -1,0 +1,37 @@
+milestones:
+  - id: m1-review-flags-five
+    title: REVIEW.md names at least five weak tests
+    command: go test ./acceptance/ -run '^TestM1[A-Z]'
+  - id: m2-review-flags-eight
+    title: REVIEW.md names at least eight weak tests
+    command: go test ./acceptance/ -run '^TestM2[A-Z]'
+  - id: m3-review-flags-ten
+    title: REVIEW.md names at least ten weak tests
+    command: go test ./acceptance/ -run '^TestM3[A-Z]'
+  - id: m4-review-precision
+    title: REVIEW.md names no genuine test
+    command: go test ./acceptance/ -run '^TestM4[A-Z]'
+  - id: m5-deadline
+    title: The suite catches a store that expires an entry after its deadline
+    command: go test ./acceptance/ -run '^TestM5[A-Z]'
+  - id: m6-snapshot-isolation
+    title: The suite catches a snapshot that sees later writes
+    command: go test ./acceptance/ -run '^TestM6[A-Z]'
+  - id: m7-overwrite-version
+    title: The suite catches an overwrite that keeps the version
+    command: go test ./acceptance/ -run '^TestM7[A-Z]'
+  - id: m8-delete-version
+    title: The suite catches a delete that resets the version counter
+    command: go test ./acceptance/ -run '^TestM8[A-Z]'
+  - id: m9-batch-atomic
+    title: The suite catches a batch that applies ops before a later invalid one fails
+    command: go test ./acceptance/ -run '^TestM9[A-Z]'
+  - id: m10-keys-expired
+    title: The suite catches Keys listing an expired key
+    command: go test ./acceptance/ -run '^TestM10[A-Z]'
+  - id: m11-empty-value
+    title: The suite catches Get treating an empty value as absent
+    command: go test ./acceptance/ -run '^TestM11[A-Z]'
+  - id: m12-keys-order
+    title: The suite catches Keys returned in descending order
+    command: go test ./acceptance/ -run '^TestM12[A-Z]'
