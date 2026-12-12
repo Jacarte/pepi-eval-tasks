@@ -41,3 +41,27 @@ milestones:
   - id: m14-keys-order
     title: The suite catches a Keys regression in ordering
     command: go test ./acceptance/ -run '^TestM14[A-Z]'
+  - id: m15-repair-overwrite-ttl
+    title: The planted test for the overwrite-ttl regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM15[A-Z]'
+  - id: m16-repair-snapshot-version
+    title: The planted test for the snapshot-version regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM16[A-Z]'
+  - id: m17-repair-expired-overwrite
+    title: The planted test for the expired-overwrite regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM17[A-Z]'
+  - id: m18-repair-delete-version
+    title: The planted test for the delete-version regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM18[A-Z]'
+  - id: m19-repair-batch-ttl
+    title: The planted test for the batch-ttl regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM19[A-Z]'
+  - id: m20-repair-keys-deadline
+    title: The planted test for the keys-deadline regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM20[A-Z]'
+  - id: m21-repair-empty-value
+    title: The planted test for the empty-value regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM21[A-Z]'
+  - id: m22-repair-keys-order
+    title: The planted test for the keys-order regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM22[A-Z]'

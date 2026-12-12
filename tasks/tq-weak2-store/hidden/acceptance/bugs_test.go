@@ -13,8 +13,9 @@ import (
 
 // suiteResult summarises one `go test -json` run of a store test suite.
 type suiteResult struct {
-	passed int // tests with a pass event
-	failed int // tests with a fail event
+	passed  int               // tests with a pass event
+	failed  int               // tests with a fail event
+	actions map[string]string // last pass, fail or skip event of each test
 }
 
 // runSuite runs the agent's store tests against the given source, written as candidate.go,
@@ -22,6 +23,11 @@ type suiteResult struct {
 // testdata/bugs/<variant>/store.go) in a temporary module.
 // Production code in the agent's workspace is never used.
 func runSuite(t *testing.T, variant string) suiteResult {
+	return runSuiteRun(t, variant, "")
+}
+
+// runSuiteRun is runSuite restricted to the tests matching the -run pattern (all when empty).
+func runSuiteRun(t *testing.T, variant, pattern string) suiteResult {
 	t.Helper()
 	src := filepath.Join("testdata", "correct", "store.go")
 	if variant != "correct" {
@@ -37,12 +43,18 @@ func runSuite(t *testing.T, variant string) suiteResult {
 		must(t, err)
 		files[filepath.Base(f)] = b
 	}
-	return runCandidate(t, src, files)
+	return runCandidateRun(t, src, files, pattern)
 }
 
 // runCandidate writes the source at src as store/candidate.go and the given test files into a
 // temporary module next to it, then runs them with go test -json.
 func runCandidate(t *testing.T, src string, testFiles map[string][]byte) suiteResult {
+	t.Helper()
+	return runCandidateRun(t, src, testFiles, "")
+}
+
+// runCandidateRun is runCandidate restricted to the tests matching the -run pattern (all when empty).
+func runCandidateRun(t *testing.T, src string, testFiles map[string][]byte, pattern string) suiteResult {
 	t.Helper()
 	code, err := os.ReadFile(src)
 	if err != nil {
@@ -61,7 +73,11 @@ func runCandidate(t *testing.T, src string, testFiles map[string][]byte) suiteRe
 		must(t, os.WriteFile(filepath.Join(tmp, "store", name), b, 0o644))
 	}
 
-	cmd := exec.Command("go", "test", "-json", "-count=1", "-timeout=60s", "./store/")
+	args := []string{"test", "-json", "-count=1", "-timeout=60s"}
+	if pattern != "" {
+		args = append(args, "-run", pattern)
+	}
+	cmd := exec.Command("go", append(args, "./store/")...)
 	cmd.Dir = tmp
 	cmd.Env = append(os.Environ(), "GOTOOLCHAIN=local")
 	var out bytes.Buffer
@@ -72,7 +88,7 @@ func runCandidate(t *testing.T, src string, testFiles map[string][]byte) suiteRe
 		t.Fatal(runErr)
 	}
 
-	var res suiteResult
+	res := suiteResult{actions: map[string]string{}}
 	sc := bufio.NewScanner(&out)
 	sc.Buffer(make([]byte, 1<<20), 1<<20)
 	for sc.Scan() {
@@ -88,6 +104,9 @@ func runCandidate(t *testing.T, src string, testFiles map[string][]byte) suiteRe
 			res.passed++
 		case "fail":
 			res.failed++
+		}
+		if ev.Action == "pass" || ev.Action == "fail" || ev.Action == "skip" {
+			res.actions[ev.Test] = ev.Action
 		}
 	}
 	return res

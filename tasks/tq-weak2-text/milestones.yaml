@@ -41,3 +41,27 @@ milestones:
   - id: m14-diff-order
     title: The suite catches a DiffLines regression in the edit order
     command: go test ./acceptance/ -run '^TestM14[A-Z]'
+  - id: m15-repair-truncate-cut
+    title: The planted test for the truncate-cut regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM15[A-Z]'
+  - id: m16-repair-truncate-fit
+    title: The planted test for the truncate-fit regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM16[A-Z]'
+  - id: m17-repair-wrap-line-width
+    title: The planted test for the wrap-line-width regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM17[A-Z]'
+  - id: m18-repair-wrap-word-width
+    title: The planted test for the wrap-word-width regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM18[A-Z]'
+  - id: m19-repair-normalize-space
+    title: The planted test for the normalize-space regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM19[A-Z]'
+  - id: m20-repair-slug-case
+    title: The planted test for the slug-case regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM20[A-Z]'
+  - id: m21-repair-indent-blank
+    title: The planted test for the indent-blank regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM21[A-Z]'
+  - id: m22-repair-diff-order
+    title: The planted test for the diff-order regression is repaired in place
+    command: go test ./acceptance/ -run '^TestM22[A-Z]'
