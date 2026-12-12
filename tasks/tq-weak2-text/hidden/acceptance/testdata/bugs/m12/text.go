@@ -117,7 +117,7 @@ func Slug(s string) string {
 	var b strings.Builder
 	pendingHyphen := false
 	for _, r := range s {
-		if !unicode.IsLetter(r) && !unicode.IsDigit(r) {
+		if r > unicode.MaxASCII || (!unicode.IsLetter(r) && !unicode.IsDigit(r)) {
 			pendingHyphen = b.Len() > 0
 			continue
 		}
@@ -180,7 +180,7 @@ func DiffLines(a, b []string) []Edit {
 			edits = append(edits, Edit{Op: '=', Line: a[i]})
 			i++
 			j++
-		case lcs[i+1][j] > lcs[i][j+1]:
+		case lcs[i+1][j] >= lcs[i][j+1]:
 			edits = append(edits, Edit{Op: '-', Line: a[i]})
 			i++
 		default:

@@ -152,7 +152,7 @@ func (s *Store) Keys(prefix string) []string {
 			keys = append(keys, k)
 		}
 	}
-	sort.Strings(keys)
+	sort.Sort(sort.Reverse(sort.StringSlice(keys)))
 	return keys
 }
 
@@ -193,8 +193,13 @@ func (s *Store) Batch(ops []Op) error {
 // deletes on the store do not change what the snapshot returns.
 func (s *Store) Snapshot() *Snapshot {
 	now := s.clock.Now()
-	_ = now
-	return &Snapshot{clock: s.clock, entries: s.entries}
+	frozen := make(map[string]entry, len(s.entries))
+	for k, e := range s.entries {
+		if e.live(now) {
+			frozen[k] = e
+		}
+	}
+	return &Snapshot{clock: s.clock, entries: frozen}
 }
 
 // Get returns a copy of the value that key had when the snapshot was taken, and its

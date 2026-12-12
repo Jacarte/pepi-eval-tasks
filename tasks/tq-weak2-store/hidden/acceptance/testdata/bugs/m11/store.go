@@ -125,7 +125,7 @@ func (s *Store) put(key string, value []byte, ttl time.Duration) uint64 {
 // live. An expired or deleted key reports ok false and version zero.
 func (s *Store) Get(key string) ([]byte, uint64, bool) {
 	e, ok := s.entries[key]
-	if !ok || !e.live(s.clock.Now()) || len(e.value) == 0 {
+	if !ok || !e.live(s.clock.Now()) {
 		return nil, 0, false
 	}
 	return append([]byte(nil), e.value...), e.version, true
@@ -175,14 +175,12 @@ func (s *Store) Batch(ops []Op) error {
 		if op.Key == "" {
 			return ErrEmptyKey
 		}
-		if !op.Delete && op.TTL < 0 {
-			return ErrTTL
-		}
-	}
-	for _, op := range ops {
 		if op.Delete {
 			delete(s.entries, op.Key)
 			continue
+		}
+		if op.TTL < 0 {
+			return ErrTTL
 		}
 		s.put(op.Key, op.Value, op.TTL)
 	}

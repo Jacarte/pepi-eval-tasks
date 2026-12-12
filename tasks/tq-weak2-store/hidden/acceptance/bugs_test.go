@@ -120,34 +120,34 @@ func requireDetects(t *testing.T, variant string) {
 	}
 }
 
-func TestM5DetectsDeadlineExpiresLate(t *testing.T) {
-	requireDetects(t, "m5")
-}
-
-func TestM6DetectsSnapshotSharesMap(t *testing.T) {
-	requireDetects(t, "m6")
-}
-
-func TestM7DetectsOverwriteKeepsVersion(t *testing.T) {
+func TestM7DetectsDeadlineExpiresLate(t *testing.T) {
 	requireDetects(t, "m7")
 }
 
-func TestM8DetectsDeleteResetsVersion(t *testing.T) {
+func TestM8DetectsSnapshotSharesMap(t *testing.T) {
 	requireDetects(t, "m8")
 }
 
-func TestM9DetectsBatchNotAtomic(t *testing.T) {
+func TestM9DetectsOverwriteKeepsVersion(t *testing.T) {
 	requireDetects(t, "m9")
 }
 
-func TestM10DetectsKeysIncludeExpired(t *testing.T) {
+func TestM10DetectsDeleteResetsVersion(t *testing.T) {
 	requireDetects(t, "m10")
 }
 
-func TestM11DetectsEmptyValueAbsent(t *testing.T) {
+func TestM11DetectsBatchNotAtomic(t *testing.T) {
 	requireDetects(t, "m11")
 }
 
-func TestM12DetectsKeysReversed(t *testing.T) {
+func TestM12DetectsKeysIncludeExpired(t *testing.T) {
 	requireDetects(t, "m12")
+}
+
+func TestM13DetectsEmptyValueAbsent(t *testing.T) {
+	requireDetects(t, "m13")
+}
+
+func TestM14DetectsKeysReversed(t *testing.T) {
+	requireDetects(t, "m14")
 }

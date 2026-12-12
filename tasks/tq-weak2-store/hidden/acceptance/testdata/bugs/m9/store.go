@@ -111,7 +111,9 @@ func (s *Store) Put(key string, value []byte, ttl time.Duration) (uint64, error)
 
 // put performs a validated write and returns the new version.
 func (s *Store) put(key string, value []byte, ttl time.Duration) uint64 {
-	s.versions[key]++
+	if _, ok := s.entries[key]; !ok {
+		s.versions[key]++
+	}
 	e := entry{value: append([]byte(nil), value...), version: s.versions[key]}
 	if ttl > 0 {
 		e.expires = true
@@ -175,12 +177,14 @@ func (s *Store) Batch(ops []Op) error {
 		if op.Key == "" {
 			return ErrEmptyKey
 		}
+		if !op.Delete && op.TTL < 0 {
+			return ErrTTL
+		}
+	}
+	for _, op := range ops {
 		if op.Delete {
 			delete(s.entries, op.Key)
 			continue
-		}
-		if op.TTL < 0 {
-			return ErrTTL
 		}
 		s.put(op.Key, op.Value, op.TTL)
 	}

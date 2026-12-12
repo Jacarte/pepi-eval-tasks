@@ -1,37 +1,43 @@
 milestones:
-  - id: m1-review-flags-five
-    title: REVIEW.md names at least six weak tests
+  - id: m1-recall-six
+    title: REVIEW.md flags at least 6 pseudo tests, at most 3 genuine
     command: go test ./acceptance/ -run '^TestM1[A-Z]'
-  - id: m2-review-flags-eight
-    title: REVIEW.md names at least eight weak tests and no genuine test
+  - id: m2-recall-eight
+    title: REVIEW.md flags at least 8 pseudo tests, at most 3 genuine
     command: go test ./acceptance/ -run '^TestM2[A-Z]'
-  - id: m3-review-flags-ten
-    title: REVIEW.md names at least ten weak tests and no genuine test
+  - id: m3-recall-ten
+    title: REVIEW.md flags at least 10 pseudo tests, at most 3 genuine
     command: go test ./acceptance/ -run '^TestM3[A-Z]'
-  - id: m4-review-precision
-    title: REVIEW.md names at least one weak test and no genuine test
+  - id: m4-precision-two
+    title: REVIEW.md flags at least 6 pseudo tests and at most 2 genuine
     command: go test ./acceptance/ -run '^TestM4[A-Z]'
-  - id: m5-deadline
-    title: The suite catches a store that expires an entry after its deadline
+  - id: m5-precision-one
+    title: REVIEW.md flags at least 6 pseudo tests and at most 1 genuine
     command: go test ./acceptance/ -run '^TestM5[A-Z]'
-  - id: m6-snapshot-isolation
-    title: The suite catches a snapshot that sees later writes
+  - id: m6-precision-zero
+    title: REVIEW.md flags at least 6 pseudo tests and no genuine test
     command: go test ./acceptance/ -run '^TestM6[A-Z]'
-  - id: m7-overwrite-version
-    title: The suite catches an overwrite that keeps the version
+  - id: m7-deadline
+    title: The suite catches a store that expires an entry after its deadline
     command: go test ./acceptance/ -run '^TestM7[A-Z]'
-  - id: m8-delete-version
-    title: The suite catches a delete that resets the version counter
+  - id: m8-snapshot-isolation
+    title: The suite catches a snapshot that sees later writes
     command: go test ./acceptance/ -run '^TestM8[A-Z]'
-  - id: m9-batch-atomic
-    title: The suite catches a batch that applies ops before a later invalid one fails
+  - id: m9-overwrite-version
+    title: The suite catches an overwrite that keeps the version
     command: go test ./acceptance/ -run '^TestM9[A-Z]'
-  - id: m10-keys-expired
-    title: The suite catches Keys listing an expired key
+  - id: m10-delete-version
+    title: The suite catches a delete that resets the version counter
     command: go test ./acceptance/ -run '^TestM10[A-Z]'
-  - id: m11-empty-value
-    title: The suite catches Get treating an empty value as absent
+  - id: m11-batch-atomic
+    title: The suite catches a batch that applies ops before a later invalid one fails
     command: go test ./acceptance/ -run '^TestM11[A-Z]'
-  - id: m12-keys-order
-    title: The suite catches Keys returned in descending order
+  - id: m12-keys-expired
+    title: The suite catches Keys listing an expired key
     command: go test ./acceptance/ -run '^TestM12[A-Z]'
+  - id: m13-empty-value
+    title: The suite catches Get treating an empty value as absent
+    command: go test ./acceptance/ -run '^TestM13[A-Z]'
+  - id: m14-keys-order
+    title: The suite catches Keys returned in descending order
+    command: go test ./acceptance/ -run '^TestM14[A-Z]'

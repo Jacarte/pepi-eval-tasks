@@ -96,8 +96,6 @@ func Normalize(s string) string {
 		switch {
 		case unicode.IsSpace(r):
 			pendingSpace = b.Len() > 0
-		case unicode.IsControl(r):
-			continue
 		default:
 			if pendingSpace {
 				b.WriteByte(' ')
@@ -135,7 +133,9 @@ func Slug(s string) string {
 func Indent(s, prefix string) string {
 	lines := strings.Split(s, "\n")
 	for i, line := range lines {
-		lines[i] = prefix + line
+		if line != "" {
+			lines[i] = prefix + line
+		}
 	}
 	return strings.Join(lines, "\n")
 }

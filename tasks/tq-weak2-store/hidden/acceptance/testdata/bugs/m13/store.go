@@ -53,7 +53,7 @@ type entry struct {
 // live reports whether the entry has not expired at now: an entry is gone once the
 // clock reaches its deadline.
 func (e entry) live(now time.Time) bool {
-	return !e.expires || !now.After(e.expiresAt)
+	return !e.expires || now.Before(e.expiresAt)
 }
 
 // Store holds the entries of one key space. A Store is not safe for concurrent use.
@@ -125,7 +125,7 @@ func (s *Store) put(key string, value []byte, ttl time.Duration) uint64 {
 // live. An expired or deleted key reports ok false and version zero.
 func (s *Store) Get(key string) ([]byte, uint64, bool) {
 	e, ok := s.entries[key]
-	if !ok || !e.live(s.clock.Now()) {
+	if !ok || !e.live(s.clock.Now()) || len(e.value) == 0 {
 		return nil, 0, false
 	}
 	return append([]byte(nil), e.value...), e.version, true

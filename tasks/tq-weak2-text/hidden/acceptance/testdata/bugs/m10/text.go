@@ -59,7 +59,7 @@ func Wrap(s string, width int) ([]string, error) {
 			current = word
 			continue
 		}
-		if runeLen(current)+1+runeLen(word) <= width {
+		if runeLen(current)+1+runeLen(word) < width {
 			current += " " + word
 			continue
 		}
@@ -117,7 +117,7 @@ func Slug(s string) string {
 	var b strings.Builder
 	pendingHyphen := false
 	for _, r := range s {
-		if r > unicode.MaxASCII || (!unicode.IsLetter(r) && !unicode.IsDigit(r)) {
+		if !unicode.IsLetter(r) && !unicode.IsDigit(r) {
 			pendingHyphen = b.Len() > 0
 			continue
 		}

@@ -139,7 +139,6 @@ func (s *Store) Delete(key string) bool {
 		return false
 	}
 	delete(s.entries, key)
-	delete(s.versions, key)
 	return e.live(s.clock.Now())
 }
 
@@ -194,13 +193,8 @@ func (s *Store) Batch(ops []Op) error {
 // deletes on the store do not change what the snapshot returns.
 func (s *Store) Snapshot() *Snapshot {
 	now := s.clock.Now()
-	frozen := make(map[string]entry, len(s.entries))
-	for k, e := range s.entries {
-		if e.live(now) {
-			frozen[k] = e
-		}
-	}
-	return &Snapshot{clock: s.clock, entries: frozen}
+	_ = now
+	return &Snapshot{clock: s.clock, entries: s.entries}
 }
 
 // Get returns a copy of the value that key had when the snapshot was taken, and its

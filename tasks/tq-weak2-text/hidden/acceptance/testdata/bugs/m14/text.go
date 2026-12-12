@@ -79,7 +79,7 @@ func Truncate(s string, limit int) string {
 	if limit <= 0 {
 		return ""
 	}
-	if len(s) <= limit {
+	if utf8.RuneCountInString(s) <= limit {
 		return s
 	}
 	runes := []rune(s)
@@ -180,7 +180,7 @@ func DiffLines(a, b []string) []Edit {
 			edits = append(edits, Edit{Op: '=', Line: a[i]})
 			i++
 			j++
-		case lcs[i+1][j] >= lcs[i][j+1]:
+		case lcs[i+1][j] > lcs[i][j+1]:
 			edits = append(edits, Edit{Op: '-', Line: a[i]})
 			i++
 		default:

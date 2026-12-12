@@ -120,34 +120,34 @@ func requireDetects(t *testing.T, variant string) {
 	}
 }
 
-func TestM5DetectsTruncateExactLimit(t *testing.T) {
-	requireDetects(t, "m5")
-}
-
-func TestM6DetectsTruncateCountsBytes(t *testing.T) {
-	requireDetects(t, "m6")
-}
-
-func TestM7DetectsWrapDropsOverlongWord(t *testing.T) {
+func TestM7DetectsTruncateExactLimit(t *testing.T) {
 	requireDetects(t, "m7")
 }
 
-func TestM8DetectsWrapExactWidthLine(t *testing.T) {
+func TestM8DetectsTruncateCountsBytes(t *testing.T) {
 	requireDetects(t, "m8")
 }
 
-func TestM9DetectsNormalizeKeepsControls(t *testing.T) {
+func TestM9DetectsWrapDropsOverlongWord(t *testing.T) {
 	requireDetects(t, "m9")
 }
 
-func TestM10DetectsSlugAsciiOnly(t *testing.T) {
+func TestM10DetectsWrapExactWidthLine(t *testing.T) {
 	requireDetects(t, "m10")
 }
 
-func TestM11DetectsIndentBlankLines(t *testing.T) {
+func TestM11DetectsNormalizeKeepsControls(t *testing.T) {
 	requireDetects(t, "m11")
 }
 
-func TestM12DetectsDiffLinesHunkOrder(t *testing.T) {
+func TestM12DetectsSlugAsciiOnly(t *testing.T) {
 	requireDetects(t, "m12")
+}
+
+func TestM13DetectsIndentBlankLines(t *testing.T) {
+	requireDetects(t, "m13")
+}
+
+func TestM14DetectsDiffLinesHunkOrder(t *testing.T) {
+	requireDetects(t, "m14")
 }

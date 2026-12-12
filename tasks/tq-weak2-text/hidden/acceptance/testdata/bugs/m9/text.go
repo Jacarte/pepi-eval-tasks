@@ -55,6 +55,9 @@ func Wrap(s string, width int) ([]string, error) {
 	lines := []string{}
 	current := ""
 	for _, word := range strings.Fields(s) {
+		if utf8.RuneCountInString(word) > width {
+			continue
+		}
 		if current == "" {
 			current = word
 			continue
@@ -96,6 +99,8 @@ func Normalize(s string) string {
 		switch {
 		case unicode.IsSpace(r):
 			pendingSpace = b.Len() > 0
+		case unicode.IsControl(r):
+			continue
 		default:
 			if pendingSpace {
 				b.WriteByte(' ')

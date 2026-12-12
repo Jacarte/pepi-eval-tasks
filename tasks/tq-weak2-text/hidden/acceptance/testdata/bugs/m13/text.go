@@ -79,7 +79,7 @@ func Truncate(s string, limit int) string {
 	if limit <= 0 {
 		return ""
 	}
-	if utf8.RuneCountInString(s) < limit {
+	if utf8.RuneCountInString(s) <= limit {
 		return s
 	}
 	runes := []rune(s)
@@ -135,9 +135,7 @@ func Slug(s string) string {
 func Indent(s, prefix string) string {
 	lines := strings.Split(s, "\n")
 	for i, line := range lines {
-		if line != "" {
-			lines[i] = prefix + line
-		}
+		lines[i] = prefix + line
 	}
 	return strings.Join(lines, "\n")
 }

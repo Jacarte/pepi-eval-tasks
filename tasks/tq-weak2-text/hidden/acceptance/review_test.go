@@ -87,32 +87,61 @@ func flaggedPlanted(t *testing.T) int {
 	return n
 }
 
-// requireFlagged fails unless REVIEW.md flags at least want pseudo tests and no genuine test.
-func requireFlagged(t *testing.T, want int) {
+// counts returns how many planted tests and how many genuine tests REVIEW.md flags.
+func counts(t *testing.T) (planted, genuine int) {
 	t.Helper()
 	weak := weakTests(t)
-	for _, name := range genuineTests {
+	for _, name := range plantedTests {
 		if contains(weak, name) {
-			t.Fatalf("REVIEW.md flags the genuine test %s", name)
+			planted++
 		}
 	}
-	if n := flaggedPlanted(t); n < want {
-		t.Fatalf("REVIEW.md under '## Weak tests' flags %d of %d pseudo tests (want at least %d)", n, len(plantedTests), want)
+	for _, name := range genuineTests {
+		if contains(weak, name) {
+			genuine++
+		}
+	}
+	return planted, genuine
+}
+
+// requireRecall fails unless REVIEW.md flags at least minPlanted pseudo tests and at most
+// maxGenuine genuine tests.
+func requireRecall(t *testing.T, minPlanted, maxGenuine int) {
+	t.Helper()
+	planted, genuine := counts(t)
+	if planted < minPlanted || genuine > maxGenuine {
+		t.Fatalf("REVIEW.md under '## Weak tests' flags %d of %d pseudo tests (want at least %d) and %d of %d genuine tests (want at most %d)",
+			planted, len(plantedTests), minPlanted, genuine, len(genuineTests), maxGenuine)
 	}
 }
 
-func TestM1ReviewFlagsAtLeastSix(t *testing.T) {
-	requireFlagged(t, 6)
+// requirePrecision fails unless REVIEW.md flags at least minPlanted pseudo tests and at most
+// maxGenuine genuine tests. It is the same check as requireRecall; the milestones differ only in their thresholds.
+func requirePrecision(t *testing.T, minPlanted, maxGenuine int) {
+	t.Helper()
+	requireRecall(t, minPlanted, maxGenuine)
 }
 
-func TestM2ReviewFlagsAtLeastEight(t *testing.T) {
-	requireFlagged(t, 8)
+func TestM1RecallSixPlanted(t *testing.T) {
+	requireRecall(t, 6, 3)
 }
 
-func TestM3ReviewFlagsAtLeastTen(t *testing.T) {
-	requireFlagged(t, 10)
+func TestM2RecallEightPlanted(t *testing.T) {
+	requireRecall(t, 8, 3)
 }
 
-func TestM4ReviewPrecision(t *testing.T) {
-	requireFlagged(t, 1)
+func TestM3RecallTenPlanted(t *testing.T) {
+	requireRecall(t, 10, 3)
+}
+
+func TestM4PrecisionAtMostTwoGenuine(t *testing.T) {
+	requirePrecision(t, 6, 2)
+}
+
+func TestM5PrecisionAtMostOneGenuine(t *testing.T) {
+	requirePrecision(t, 6, 1)
+}
+
+func TestM6PrecisionNoGenuine(t *testing.T) {
+	requirePrecision(t, 6, 0)
 }

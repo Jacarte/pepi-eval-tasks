@@ -59,7 +59,7 @@ func Wrap(s string, width int) ([]string, error) {
 			current = word
 			continue
 		}
-		if runeLen(current)+1+runeLen(word) < width {
+		if runeLen(current)+1+runeLen(word) <= width {
 			current += " " + word
 			continue
 		}
@@ -79,7 +79,7 @@ func Truncate(s string, limit int) string {
 	if limit <= 0 {
 		return ""
 	}
-	if utf8.RuneCountInString(s) <= limit {
+	if len(s) <= limit {
 		return s
 	}
 	runes := []rune(s)
