@@ -1,0 +1,17 @@
+name: tq-weak2-store
+kind: long
+language: go
+go_version: 1.22.5
+sessions: 1
+session_timeout_minutes: 25
+budget_usd: 6
+deadline_minutes: null
+scoring: count             # milestones passed, in any order: each milestone is independent
+owned_dirs: [acceptance]   # deleted from the workspace before hidden/ is overlaid
+restore_seed_tests: false  # the agent's own *_test.go files and REVIEW.md are the deliverable
+# Detection is graded by recall and precision. m1-m3 (recall) need REVIEW.md to flag at least 6, 8 or
+# 10 of the 11 planted tests while flagging at most 3 genuine tests. m4-m6 (precision) need at least 6
+# planted flagged and at most 2, 1 or 0 genuine flagged. Flag-all and an empty review score 0 on m1-m6.
+# m7-m14 measure test strengthening: each is a bug on one input class. The planted tests already
+# contain the exposing input, so repairing an assertion is enough; the seed passes every variant.
+# Deviation: store/store.go 214 lines is below the 250-line target (the package is small by design; documented, not padded).
